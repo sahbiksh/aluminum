@@ -1,0 +1,1991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>ALUMNIQ — Precision Engineered. Elegantly Designed.</title>
+<meta name="description" content="Premium aluminum windows, doors, and bespoke interior & exterior decor. Precision engineered, elegantly designed." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================
+   ALUMNIQ — Design System
+   ============================================ */
+:root{
+  --bg: #0a0a0a;
+  --bg-2: #111110;
+  --ink: #f4f1ea;
+  --ink-dim: #b8b5ac;
+  --ink-mute: #6f6c64;
+  --line: rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.14);
+  --silver: #c9ccd1;
+  --silver-2: #8a8e94;
+  --gold: #c9a961;
+  --glass: rgba(255,255,255,.04);
+  --glass-2: rgba(255,255,255,.08);
+  --shadow-1: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 60px -30px rgba(0,0,0,.8);
+  --radius: 18px;
+  --radius-lg: 28px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --ease-2: cubic-bezier(.6,.05,.1,1);
+  --serif: "Fraunces", ui-serif, Georgia, serif;
+  --sans:  "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201,169,97,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(180,200,220,.06), transparent 60%);
+}
+
+/* Subtle film grain overlay */
+body::before{
+  content:"";
+  position: fixed; inset:0;
+  pointer-events:none;
+  z-index: 100;
+  opacity: .06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background: var(--gold); color:#0a0a0a}
+
+/* Typography */
+.display, h1, h2, h3{font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; margin:0}
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: inline-flex; align-items:center; gap: 10px;
+}
+.eyebrow::before{content:""; width: 22px; height:1px; background: var(--ink-dim); display:inline-block}
+
+h1{font-size: clamp(48px, 8.4vw, 132px)}
+h2{font-size: clamp(36px, 5.6vw, 84px)}
+h3{font-size: clamp(24px, 2.6vw, 38px)}
+p.lead{font-size: clamp(16px, 1.3vw, 20px); color: var(--ink-dim); max-width: 60ch; line-height: 1.6}
+.mono{font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--ink-mute)}
+
+/* Layout helpers */
+.container{max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px)}
+section{position: relative; padding: clamp(80px, 11vw, 160px) 0}
+.divider{height:1px; background: var(--line); margin: 0}
+
+/* Buttons */
+.btn{
+  --bd: var(--ink);
+  display:inline-flex; align-items:center; gap: 12px;
+  padding: 16px 22px;
+  border-radius: 999px;
+  font-size: 14px; font-weight: 500;
+  border: 1px solid var(--bd);
+  color: var(--ink);
+  background: transparent;
+  transition: transform .5s var(--ease), background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+  position: relative; overflow: hidden;
+  white-space: nowrap;
+}
+.btn:hover{ background: var(--ink); color: var(--bg); transform: translateY(-2px)}
+.btn .dot{width: 6px; height:6px; border-radius:50%; background: currentColor; opacity:.6; transition: transform .5s var(--ease)}
+.btn:hover .dot{ transform: scale(1.6); opacity: 1}
+.btn--gold{ --bd: var(--gold); color: var(--gold)}
+.btn--gold:hover{ background: var(--gold); color: #0a0a0a; border-color: var(--gold)}
+.btn--ghost{ border-color: var(--line-2); color: var(--ink-dim)}
+.btn--ghost:hover{ color: var(--ink); border-color: var(--ink); background: transparent}
+.btn--ink{ background: var(--ink); color: var(--bg); border-color: var(--ink)}
+.btn--ink:hover{ background: transparent; color: var(--ink)}
+
+.icon-arrow{
+  width: 18px; height: 18px; display:inline-block; position: relative;
+}
+.icon-arrow svg{width:100%; height:100%; display:block}
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px clamp(20px, 4vw, 56px);
+  transition: backdrop-filter .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled{
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: rgba(10,10,10,.55);
+  border-bottom-color: var(--line);
+}
+.brand{
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--serif);
+  font-size: 20px; letter-spacing: -0.01em;
+}
+.brand-mark{
+  width: 28px; height: 28px; border-radius: 7px;
+  background:
+    linear-gradient(135deg, #d8dadd 0%, #8b8f95 45%, #3b3e42 100%);
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(0,0,0,.5);
+}
+.brand-mark::after{
+  content:""; position:absolute; inset: 6px;
+  border: 1px solid rgba(0,0,0,.25);
+  border-radius: 4px;
+}
+.nav-links{ display: flex; gap: 36px; }
+.nav-links a{
+  font-size: 13px; color: var(--ink-dim);
+  position: relative; padding: 6px 0;
+  transition: color .3s var(--ease);
+}
+.nav-links a:hover{ color: var(--ink)}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.nav-links a:hover::after{ transform: scaleX(1)}
+.nav-cta{ display: flex; align-items: center; gap: 16px}
+.nav-burger{ display:none}
+@media (max-width: 880px){
+  .nav-links{ display:none}
+  .nav-burger{
+    display: inline-flex; align-items:center; justify-content:center;
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid var(--line-2);
+  }
+  .nav-burger span{ width: 14px; height:1px; background: var(--ink); position: relative}
+  .nav-burger span::before, .nav-burger span::after{
+    content:""; position:absolute; left:0; right:0; height:1px; background: var(--ink);
+  }
+  .nav-burger span::before{ top: -5px}
+  .nav-burger span::after{ top: 5px}
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  position: relative; min-height: 100svh; padding-top: 120px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.hero-media{
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+}
+.hero-media img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit: cover;
+  filter: contrast(1.05) saturate(.9) brightness(.7);
+  transform: scale(1.08);
+  animation: heroZoom 18s var(--ease) forwards;
+}
+@keyframes heroZoom{ to{ transform: scale(1) }}
+.hero-media::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,.4) 0%, rgba(10,10,10,.0) 30%, rgba(10,10,10,.0) 60%, rgba(10,10,10,.9) 100%),
+    linear-gradient(90deg, rgba(10,10,10,.7) 0%, rgba(10,10,10,.2) 50%, rgba(10,10,10,.0) 100%);
+}
+.hero-grid-overlay{
+  position:absolute; inset:0; z-index: 1; pointer-events: none; opacity: .12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.hero-content{
+  position: relative; z-index: 2;
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+.hero-meta{
+  display:flex; align-items:center; justify-content: space-between; gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-meta-l, .hero-meta-r{ display:flex; align-items:center; gap: 24px; color: var(--ink-dim); font-size: 12px; letter-spacing:.12em; text-transform: uppercase}
+.hero-meta-l .pulse{ width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: pulse 2.4s infinite}
+@keyframes pulse{
+  0%{ box-shadow: 0 0 0 0 rgba(74,222,128,.6)}
+  70%{ box-shadow: 0 0 0 12px rgba(74,222,128,0)}
+  100%{ box-shadow: 0 0 0 0 rgba(74,222,128,0)}
+}
+.hero h1{
+  margin: 28px 0 24px;
+  max-width: 18ch;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+.hero h1 em{
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  color: var(--gold);
+}
+.hero-sub{ max-width: 56ch; color: var(--ink-dim); font-size: clamp(16px, 1.3vw, 20px)}
+.hero-ctas{ display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap}
+.hero-scroll{
+  position: absolute; right: clamp(20px, 4vw, 56px); top: 50%;
+  transform: translateY(-50%); z-index: 2;
+  writing-mode: vertical-rl; font-size: 11px; letter-spacing: .3em; color: var(--ink-mute);
+  display:flex; align-items:center; gap: 14px;
+}
+.hero-scroll::after{ content:""; width:1px; height: 60px; background: linear-gradient(180deg, var(--ink-mute), transparent)}
+@media (max-width: 880px){ .hero-scroll{ display:none}}
+
+/* Hero stats strip */
+.hero-stats{
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.hero-stats .stat{ padding: 28px 0; border-right: 1px solid var(--line)}
+.hero-stats .stat:last-child{ border-right: 0}
+.hero-stats .num{ font-family: var(--serif); font-size: clamp(28px, 3.6vw, 56px); display:block; line-height: 1; margin-bottom: 8px}
+.hero-stats .lbl{ font-size: 12px; color: var(--ink-mute); letter-spacing: .12em; text-transform: uppercase}
+@media (max-width: 720px){
+  .hero-stats{ grid-template-columns: repeat(2, 1fr)}
+  .hero-stats .stat{ border-bottom: 1px solid var(--line)}
+  .hero-stats .stat:nth-child(2n){ border-right: 0}
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee{
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 22px 0;
+  background: var(--bg-2);
+}
+.marquee-track{
+  display: flex; gap: 60px;
+  white-space: nowrap;
+  animation: marquee 36s linear infinite;
+  align-items: center;
+}
+.marquee-track span{
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.6vw, 36px);
+  color: var(--ink-dim);
+  display: inline-flex; align-items:center; gap: 60px;
+}
+.marquee-track span::after{
+  content:""; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; display: inline-block;
+}
+.marquee-track .light{ color: var(--ink)}
+@keyframes marquee{ to{ transform: translateX(-50%)}}
+
+/* ============================================
+   MANIFESTO
+   ============================================ */
+.manifesto{
+  text-align: left;
+}
+.manifesto-grid{
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 6vw, 96px);
+  align-items: end;
+}
+.manifesto h2{
+  font-size: clamp(34px, 5.4vw, 78px);
+  max-width: 14ch;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.manifesto h2 em{ font-style: italic; color: var(--silver-2)}
+.manifesto-body{ color: var(--ink-dim); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7}
+.manifesto-body p + p{ margin-top: 16px}
+.manifesto-sig{
+  margin-top: 28px; display:flex; align-items:center; gap: 14px;
+  font-family: var(--mono); font-size: 12px; color: var(--ink-mute); letter-spacing: .12em;
+}
+.manifesto-sig::before{ content:""; width: 36px; height: 1px; background: var(--ink-mute)}
+@media (max-width: 880px){ .manifesto-grid{ grid-template-columns: 1fr; gap: 32px}}
+
+/* ============================================
+   OFFERINGS (CORE GRID)
+   ============================================ */
+.offerings-head{
+  display:flex; justify-content: space-between; align-items: end;
+  gap: 32px; margin-bottom: clamp(40px, 5vw, 80px);
+  flex-wrap: wrap;
+}
+.offerings-head h2{ max-width: 12ch}
+.offerings-grid{
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;
+}
+.card{
+  position: relative; overflow: hidden; border-radius: var(--radius-lg);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  min-height: 480px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 28px;
+  isolation: isolate;
+  transition: transform .6s var(--ease), border-color .4s var(--ease);
+}
+.card:hover{ transform: translateY(-4px); border-color: var(--line-2)}
+.card::before{
+  content:""; position: absolute; inset: 0; z-index: -2;
+  background-size: cover; background-position: center;
+  filter: grayscale(.4) contrast(1.05) brightness(.7);
+  transform: scale(1.05);
+  transition: transform 1.2s var(--ease), filter .8s var(--ease);
+}
+.card:hover::before{ transform: scale(1.12); filter: grayscale(0) contrast(1.1) brightness(.85)}
+.card::after{
+  content:""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(10,10,10,.2) 0%, rgba(10,10,10,.85) 100%);
+}
+.card-tag{
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+  color: var(--ink-dim); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.card-tag::before{ content:""; width: 18px; height:1px; background: var(--ink-dim)}
+.card h3{
+  font-size: clamp(28px, 2.6vw, 40px);
+  max-width: 14ch;
+  margin-top: 16px;
+}
+.card p{
+  color: var(--ink-dim); max-width: 36ch; font-size: 14px; margin-top: 12px;
+}
+.card-foot{
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 24px;
+}
+.card-link{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink);
+  padding: 8px 0; border-bottom: 1px solid var(--line-2);
+  transition: border-color .3s var(--ease);
+}
+.card-link:hover{ border-color: var(--ink)}
+.card-cta{
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-2);
+  display:inline-flex; align-items:center; justify-content:center;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.card:hover .card-cta{ background: var(--ink); color: var(--bg); border-color: var(--ink)}
+
+/* Grid sizing */
+.card--lg{ grid-column: span 6}
+.card--md{ grid-column: span 6}
+.card--sm{ grid-column: span 6}
+@media (max-width: 880px){
+  .card--lg, .card--md, .card--sm{ grid-column: span 12}
+  .card{ min-height: 380px}
+}
+
+/* ============================================
+   QUIZ / PROJECT PLANNER
+   ============================================ */
+.quiz{
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.quiz-wrap{
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.quiz-left h2{ max-width: 14ch; margin: 20px 0 16px}
+.quiz-left p{ color: var(--ink-dim); max-width: 44ch}
+.quiz-panel{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 36px);
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.quiz-progress{
+  display:flex; align-items:center; gap: 8px; margin-bottom: 24px;
+}
+.quiz-progress .pip{
+  flex: 1; height: 3px; background: var(--line-2); border-radius: 999px; overflow: hidden; position: relative;
+}
+.quiz-progress .pip.on::after{
+  content:""; position: absolute; inset: 0; background: var(--gold);
+  transform-origin: left; animation: fill .6s var(--ease) forwards;
+}
+@keyframes fill{ from{ transform: scaleX(0)} to{ transform: scaleX(1)}}
+.quiz-step{ display:none; min-height: 340px}
+.quiz-step.active{ display:block; animation: stepIn .5s var(--ease) both}
+@keyframes stepIn{ from{ opacity: 0; transform: translateY(10px)} to{ opacity: 1; transform: none}}
+.quiz-step h3{ font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 8px}
+.quiz-step .lead-q{ color: var(--ink-dim); margin-bottom: 22px; font-size: 14px}
+.quiz-options{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px}
+.quiz-options.three{ grid-template-columns: 1fr 1fr 1fr}
+.quiz-options label{
+  position: relative; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--glass);
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.quiz-options label:hover{ border-color: var(--ink-dim)}
+.quiz-options input{ position: absolute; opacity: 0; pointer-events: none}
+.quiz-options input:checked + .opt-body{
+  /* handled by JS state */
+}
+.quiz-options label.is-checked{
+  border-color: var(--gold);
+  background: rgba(201,169,97,.08);
+}
+.opt-body{ display:flex; align-items: center; gap: 12px; width: 100%}
+.opt-icon{
+  width: 36px; height: 36px; border-radius: 8px; flex: 0 0 36px;
+  background: var(--glass-2);
+  display:inline-flex; align-items:center; justify-content:center;
+  border: 1px solid var(--line-2);
+}
+.opt-text{ display:flex; flex-direction: column}
+.opt-text b{ font-size: 14px; font-weight: 500; color: var(--ink)}
+.opt-text span{ font-size: 12px; color: var(--ink-mute)}
+.quiz-nav{ display:flex; justify-content: space-between; margin-top: 24px; gap: 12px}
+.quiz-nav .left{ visibility: hidden}
+.quiz-result{
+  display:none;
+  text-align: left;
+}
+.quiz-result.show{ display:block; animation: stepIn .6s var(--ease) both}
+.quiz-result h3{ font-size: clamp(24px, 2.6vw, 36px); margin-bottom: 12px}
+.quiz-result .recap{
+  display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 24px;
+}
+.quiz-result .recap div{
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--glass);
+}
+.quiz-result .recap .k{ font-family: var(--mono); font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .18em; margin-bottom: 6px}
+.quiz-result .recap .v{ font-size: 14px; color: var(--ink)}
+@media (max-width: 880px){
+  .quiz-wrap{ grid-template-columns: 1fr}
+  .quiz-options, .quiz-options.three{ grid-template-columns: 1fr}
+}
+
+/* ============================================
+   GALLERY
+   ============================================ */
+.gallery-head{
+  display:flex; justify-content: space-between; align-items: end;
+  gap: 32px; margin-bottom: clamp(32px, 4vw, 56px);
+  flex-wrap: wrap;
+}
+.filters{ display: flex; flex-wrap: wrap; gap: 8px}
+.filter{
+  padding: 10px 16px; border-radius: 999px; font-size: 13px;
+  border: 1px solid var(--line-2); color: var(--ink-dim);
+  transition: all .3s var(--ease);
+}
+.filter:hover{ color: var(--ink); border-color: var(--ink-dim)}
+.filter.active{ background: var(--ink); color: var(--bg); border-color: var(--ink)}
+
+.gallery{
+  display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 220px; gap: 16px;
+}
+.g-item{
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.g-item img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit: cover;
+  transition: transform 1.2s var(--ease), filter .6s var(--ease);
+  filter: saturate(.95) contrast(1.02);
+}
+.g-item:hover img{ transform: scale(1.06)}
+.g-item::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.85) 100%);
+  pointer-events: none;
+}
+.g-item .meta{
+  position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2;
+  display: flex; justify-content: space-between; align-items: end; gap: 12px;
+}
+.g-item .meta .title{ font-family: var(--serif); font-size: 18px; line-height: 1.2}
+.g-item .meta .sub{ font-family: var(--mono); font-size: 11px; color: var(--ink-dim); letter-spacing: .12em; text-transform: uppercase; margin-top: 4px}
+.g-item .zoom{
+  width: 38px; height: 38px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.2);
+  display:inline-flex; align-items:center; justify-content:center;
+  background: rgba(0,0,0,.3); backdrop-filter: blur(6px);
+  transition: background .3s var(--ease);
+}
+.g-item:hover .zoom{ background: var(--ink); color: var(--bg); border-color: var(--ink)}
+
+/* Tiles */
+.g-1{ grid-column: span 6; grid-row: span 2}
+.g-2{ grid-column: span 3; grid-row: span 1}
+.g-3{ grid-column: span 3; grid-row: span 1}
+.g-4{ grid-column: span 4; grid-row: span 2}
+.g-5{ grid-column: span 4; grid-row: span 1}
+.g-6{ grid-column: span 4; grid-row: span 1}
+.g-7{ grid-column: span 3; grid-row: span 1}
+.g-8{ grid-column: span 3; grid-row: span 1}
+.g-9{ grid-column: span 6; grid-row: span 1}
+.g-item.is-hidden{ display:none}
+@media (max-width: 880px){
+  .gallery{ grid-template-columns: repeat(6, 1fr); grid-auto-rows: 180px}
+  .g-1, .g-2, .g-3, .g-4, .g-5, .g-6, .g-7, .g-8, .g-9{ grid-column: span 6; grid-row: span 1}
+}
+
+/* Lightbox */
+.lightbox{
+  position: fixed; inset:0; z-index: 120;
+  background: rgba(5,5,5,.92);
+  backdrop-filter: blur(20px);
+  display: none; align-items: center; justify-content: center;
+  padding: 40px;
+}
+.lightbox.open{ display:flex; animation: fadeIn .4s var(--ease)}
+@keyframes fadeIn{ from{opacity:0} to{opacity:1}}
+.lightbox img{ max-width: 92vw; max-height: 86vh; border-radius: 12px; box-shadow: 0 40px 80px rgba(0,0,0,.7)}
+.lightbox .close{
+  position: absolute; top: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-2);
+  display:inline-flex; align-items:center; justify-content:center;
+  color: var(--ink);
+  transition: background .3s var(--ease);
+}
+.lightbox .close:hover{ background: var(--ink); color: var(--bg)}
+
+/* ============================================
+   BEFORE / AFTER
+   ============================================ */
+.ba-head{ display:flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px}
+.ba-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px}
+@media (max-width: 880px){ .ba-grid{ grid-template-columns: 1fr}}
+
+.ba{
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--line); aspect-ratio: 16/10;
+  user-select: none;
+  background: #000;
+}
+.ba img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover}
+.ba .ba-after{ clip-path: inset(0 50% 0 0)}
+.ba .ba-handle{
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--ink);
+  transform: translateX(-50%); z-index: 3;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 20px rgba(255,255,255,.3);
+}
+.ba .ba-knob{
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+  z-index: 4;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  cursor: ew-resize;
+}
+.ba .ba-label{
+  position: absolute; top: 16px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(0,0,0,.5); backdrop-filter: blur(8px);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  z-index: 2;
+}
+.ba .ba-label.before{ left: 16px}
+.ba .ba-label.after{ right: 16px; background: rgba(201,169,97,.85); color: #0a0a0a}
+
+/* ============================================
+   MATERIAL MACRO
+   ============================================ */
+.material{ background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)}
+.material-grid{
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center;
+}
+@media (max-width: 880px){ .material-grid{ grid-template-columns: 1fr}}
+.material h2{ max-width: 12ch; margin: 20px 0 18px}
+.material p{ color: var(--ink-dim); max-width: 48ch}
+.material-specs{
+  margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.material-specs .cell{ background: var(--bg-2); padding: 18px 20px}
+.material-specs .k{ font-family: var(--mono); font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .2em; margin-bottom: 6px}
+.material-specs .v{ font-family: var(--serif); font-size: 22px}
+.macro-card{
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4/5;
+  background: #000;
+}
+.macro-card .macro-img{
+  position: absolute; inset:0; width: 100%; height: 100%;
+  object-fit: cover; transform: scale(1.05);
+  transition: transform 1.4s var(--ease);
+}
+.macro-card:hover .macro-img{ transform: scale(1.12)}
+.macro-card .macro-overlay{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
+  background: linear-gradient(180deg, rgba(0,0,0,.3), transparent 30%, transparent 70%, rgba(0,0,0,.7));
+}
+.macro-tag{
+  font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 999px;
+  background: rgba(0,0,0,.4); backdrop-filter: blur(6px);
+  align-self: flex-start;
+}
+.macro-tag::before{ content:""; width: 6px; height: 6px; background: var(--gold); border-radius: 50%}
+.macro-caption{ font-family: var(--serif); font-size: 18px; max-width: 30ch}
+
+/* ============================================
+   SERVICES DETAIL
+   ============================================ */
+.svc-list{ display: flex; flex-direction: column}
+.svc{
+  display: grid; grid-template-columns: 100px 1.2fr 1fr 1.3fr 60px; gap: 24px;
+  padding: 36px 0; border-top: 1px solid var(--line);
+  align-items: start;
+  transition: padding .4s var(--ease);
+}
+.svc:last-child{ border-bottom: 1px solid var(--line)}
+.svc:hover{ padding-left: 12px; padding-right: 12px}
+.svc-id{ font-family: var(--mono); font-size: 12px; color: var(--ink-mute); letter-spacing: .12em}
+.svc h3{ font-size: clamp(24px, 2.6vw, 38px); max-width: 18ch; transition: color .3s var(--ease)}
+.svc:hover h3{ color: var(--gold)}
+.svc-focus{ color: var(--ink-dim); font-size: 14px; line-height: 1.65}
+.svc-focus b{ color: var(--ink); font-weight: 500}
+.svc-tags{ display: flex; flex-wrap: wrap; gap: 6px}
+.svc-tags span{
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-dim);
+}
+.svc-arr{ color: var(--ink-mute); transition: transform .4s var(--ease), color .3s var(--ease); align-self: center; justify-self: end}
+.svc:hover .svc-arr{ transform: translateX(6px); color: var(--gold)}
+@media (max-width: 880px){
+  .svc{ grid-template-columns: 1fr; gap: 14px}
+  .svc-arr{ display:none}
+  .svc:hover{ padding-left: 0; padding-right: 0}
+}
+
+/* ============================================
+   PROCESS
+   ============================================ */
+.process{ background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)}
+.process-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  margin-top: 40px;
+}
+.process-step{ background: var(--bg-2); padding: 28px 24px; min-height: 220px; display:flex; flex-direction: column; justify-content: space-between; transition: background .3s var(--ease)}
+.process-step:hover{ background: #131311}
+.process-step .num{ font-family: var(--serif); font-size: 40px; color: var(--ink-dim); display:block; line-height: 1; margin-bottom: 16px}
+.process-step h4{ font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 10px}
+.process-step p{ color: var(--ink-dim); font-size: 13px; line-height: 1.6}
+@media (max-width: 880px){ .process-grid{ grid-template-columns: 1fr 1fr}}
+@media (max-width: 560px){ .process-grid{ grid-template-columns: 1fr}}
+
+/* ============================================
+   QUOTE BUILDER
+   ============================================ */
+.quote-wrap{
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+@media (max-width: 880px){ .quote-wrap{ grid-template-columns: 1fr}}
+.quote-left h2{ max-width: 14ch; margin: 20px 0 16px}
+.quote-left p{ color: var(--ink-dim); max-width: 44ch}
+.quote-trust{
+  margin-top: 32px; display:flex; flex-direction: column; gap: 12px;
+}
+.quote-trust .row{ display:flex; align-items: center; gap: 12px; color: var(--ink-dim); font-size: 14px}
+.quote-trust .row .ic{
+  width: 28px; height: 28px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line-2);
+  display:inline-flex; align-items:center; justify-content:center; color: var(--gold); flex: 0 0 28px;
+}
+
+.qf{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 36px);
+  position: relative; overflow: hidden;
+}
+.qf-progress{
+  display:flex; align-items:center; gap: 10px; margin-bottom: 28px;
+}
+.qf-progress .label{
+  font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--ink-mute); text-transform: uppercase;
+}
+.qf-bar{ flex: 1; height: 2px; background: var(--line-2); border-radius: 999px; position: relative; overflow: hidden}
+.qf-bar::after{
+  content:""; position: absolute; inset: 0; background: var(--gold);
+  transform-origin: left; transform: scaleX(var(--p, 0));
+  transition: transform .6s var(--ease);
+}
+.qf-step{ display:none}
+.qf-step.active{ display:block; animation: stepIn .5s var(--ease) both}
+.qf-step h3{ font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 8px}
+.qf-step .lead-q{ color: var(--ink-dim); margin-bottom: 22px; font-size: 14px}
+.field{
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
+}
+.field label{
+  font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-mute);
+}
+.field input, .field select, .field textarea{
+  width: 100%; padding: 14px 16px; border-radius: 12px;
+  background: var(--glass); color: var(--ink);
+  border: 1px solid var(--line-2); font-family: inherit; font-size: 14px;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+  appearance: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline: none; border-color: var(--gold); background: rgba(201,169,97,.05);
+}
+.field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px}
+@media (max-width: 560px){ .field-row{ grid-template-columns: 1fr}}
+.chip-row{ display:flex; flex-wrap: wrap; gap: 8px}
+.chip{
+  padding: 10px 14px; border-radius: 999px;
+  border: 1px solid var(--line-2); font-size: 13px; color: var(--ink-dim);
+  cursor: pointer; transition: all .3s var(--ease);
+}
+.chip:hover{ color: var(--ink); border-color: var(--ink-dim)}
+.chip.on{ background: var(--gold); color: #0a0a0a; border-color: var(--gold)}
+.qf-nav{ display:flex; justify-content: space-between; margin-top: 24px; gap: 12px; align-items: center}
+.qf-nav .left{ visibility: hidden}
+.qf-success{ display:none; text-align: center; padding: 40px 0}
+.qf-success.show{ display:block; animation: stepIn .6s var(--ease) both}
+.qf-success .check{
+  width: 72px; height: 72px; border-radius: 999px; margin: 0 auto 20px;
+  background: rgba(201,169,97,.12); border: 1px solid var(--gold);
+  display:inline-flex; align-items:center; justify-content:center; color: var(--gold);
+}
+.qf-success h3{ font-size: clamp(26px, 2.6vw, 36px); margin-bottom: 12px}
+.qf-success p{ color: var(--ink-dim); max-width: 44ch; margin: 0 auto 20px}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testi-grid{
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px;
+  margin-top: 40px;
+}
+.testi{
+  padding: 28px; border-radius: var(--radius-lg); background: var(--glass);
+  border: 1px solid var(--line);
+  display:flex; flex-direction: column; gap: 20px;
+}
+.testi--lg{ grid-row: span 2; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01))}
+.testi blockquote{
+  font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1.3; margin: 0;
+  letter-spacing: -0.01em;
+}
+.testi--sm blockquote{ font-size: clamp(16px, 1.4vw, 19px)}
+.testi-foot{ display:flex; align-items: center; gap: 12px; margin-top: auto}
+.avatar{
+  width: 40px; height: 40px; border-radius: 999px;
+  background-size: cover; background-position: center;
+  background-color: var(--glass-2);
+  border: 1px solid var(--line-2);
+}
+.testi-foot .who{ display:flex; flex-direction: column; line-height: 1.3}
+.testi-foot .name{ font-size: 13px; color: var(--ink)}
+.testi-foot .role{ font-family: var(--mono); font-size: 10px; color: var(--ink-mute); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px}
+@media (max-width: 880px){ .testi-grid{ grid-template-columns: 1fr} .testi--lg{ grid-row: auto}}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq-grid{
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+@media (max-width: 880px){ .faq-grid{ grid-template-columns: 1fr}}
+.faq h2{ max-width: 14ch; margin: 20px 0}
+.faq-list{ display: flex; flex-direction: column; gap: 0}
+.faq-item{
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  cursor: pointer;
+}
+.faq-item:last-child{ border-bottom: 1px solid var(--line)}
+.faq-q{
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font-family: var(--serif); font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -0.01em;
+}
+.faq-q .plus{
+  width: 28px; height: 28px; flex: 0 0 28px; border-radius: 999px;
+  border: 1px solid var(--line-2);
+  display:inline-flex; align-items:center; justify-content:center;
+  position: relative; transition: transform .4s var(--ease), background .3s var(--ease);
+}
+.faq-q .plus::before, .faq-q .plus::after{
+  content:""; position: absolute; background: var(--ink);
+}
+.faq-q .plus::before{ width: 10px; height: 1px}
+.faq-q .plus::after{ width: 1px; height: 10px; transition: transform .4s var(--ease)}
+.faq-item.open .faq-q .plus::after{ transform: scaleY(0)}
+.faq-item.open .faq-q .plus{ background: var(--gold); border-color: var(--gold)}
+.faq-item.open .faq-q .plus::before{ background: #0a0a0a}
+.faq-a{
+  max-height: 0; overflow: hidden;
+  color: var(--ink-dim); font-size: 14px; line-height: 1.7;
+  transition: max-height .5s var(--ease), padding .4s var(--ease), opacity .4s var(--ease);
+  opacity: 0;
+}
+.faq-item.open .faq-a{ max-height: 240px; padding-top: 14px; opacity: 1}
+
+/* ============================================
+   CTA + FOOTER
+   ============================================ */
+.cta{
+  position: relative; overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cta-bg{
+  position: absolute; inset: 0; z-index: 0;
+  background: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=80&auto=format&fit=crop") center/cover no-repeat;
+  filter: grayscale(.3) contrast(1.05) brightness(.45);
+}
+.cta-bg::after{
+  content:""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,.5), rgba(10,10,10,.85));
+}
+.cta-content{
+  position: relative; z-index: 2; text-align: center;
+  padding: clamp(60px, 9vw, 140px) clamp(20px, 4vw, 56px);
+}
+.cta h2{ max-width: 16ch; margin: 0 auto 16px; font-size: clamp(40px, 6.4vw, 96px)}
+.cta h2 em{ font-style: italic; color: var(--gold)}
+.cta p{ color: var(--ink-dim); max-width: 50ch; margin: 0 auto 32px; font-size: clamp(15px, 1.2vw, 18px)}
+.cta-ctas{ display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center}
+
+footer{
+  background: #070707;
+  padding: clamp(60px, 7vw, 100px) 0 28px;
+  border-top: 1px solid var(--line);
+}
+.foot-top{
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 56px; border-bottom: 1px solid var(--line);
+}
+@media (max-width: 880px){ .foot-top{ grid-template-columns: 1fr 1fr}}
+.foot-brand .brand{ font-size: 28px}
+.foot-brand p{ color: var(--ink-dim); margin-top: 16px; max-width: 36ch; font-size: 14px}
+.foot-col h5{
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-mute);
+  margin: 0 0 16px;
+}
+.foot-col a, .foot-col p{ display:block; color: var(--ink-dim); font-size: 14px; margin: 8px 0; transition: color .3s var(--ease)}
+.foot-col a:hover{ color: var(--ink)}
+.foot-bot{
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 24px; font-size: 12px; color: var(--ink-mute);
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   REVEAL ANIMATIONS
+   ============================================ */
+.reveal{ opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease)}
+.reveal.in{ opacity: 1; transform: none}
+.reveal--soft{ transform: translateY(14px)}
+.reveal-delay-1{ transition-delay: .12s}
+.reveal-delay-2{ transition-delay: .24s}
+.reveal-delay-3{ transition-delay: .36s}
+.reveal-delay-4{ transition-delay: .48s}
+
+.split > *{
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.split > span > span{
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease-2);
+}
+.in .split > span > span{ transform: none}
+
+/* ============================================
+   TINY
+   ============================================ */
+.kicker-row{ display:flex; align-items:center; gap: 16px; margin-bottom: 16px}
+.kicker-row .dot{ width: 6px; height: 6px; border-radius: 50%; background: var(--gold)}
+.line{ height:1px; background: var(--line-2); flex: 1}
+
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="brand-mark"></span>
+    <span>ALUMNIQ</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#offerings">Offerings</a>
+    <a href="#planner">Planner</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="tel:+10000000000" class="mono" style="color:var(--ink-dim)">+1 (000) 000-0000</a>
+    <a href="#quote" class="btn btn--ink">Request a Quote <span class="dot"></span></a>
+    <button class="nav-burger" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=2400&q=85&auto=format&fit=crop" alt="Modern home with aluminum frames" />
+  </div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content container">
+    <div class="hero-meta">
+      <div class="hero-meta-l">
+        <span class="pulse"></span>
+        <span>Studio accepting commissions · Q3 2026</span>
+      </div>
+      <div class="hero-meta-r">
+        <span>EST. 2014</span>
+        <span style="opacity:.5">/</span>
+        <span>Aluminum · Glass · Steel</span>
+      </div>
+    </div>
+    <h1>Precision <em>Engineered.</em><br/>Elegantly Designed.</h1>
+    <p class="hero-sub">Premium aluminum windows, doors, and bespoke interior &amp; exterior decor — tailored to your space with millimeter-level accuracy.</p>
+    <div class="hero-ctas">
+      <a href="#portfolio" class="btn btn--ink">Explore Our Work
+        <span class="icon-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="#quote" class="btn">Request a Consultation</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><span class="num" data-count="1200">0</span><span class="lbl">Projects delivered</span></div>
+      <div class="stat"><span class="num" data-count="42">0</span><span class="lbl">Master craftsmen</span></div>
+      <div class="stat"><span class="num" data-count="98">0</span><span class="lbl">On-time, %</span></div>
+      <div class="stat"><span class="num" data-count="12">0</span><span class="lbl">Years warranty</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL ↓ EXPLORE</div>
+</section>
+
+<!-- ============================ MARQUEE ============================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Architectural Aluminum</span><span>Powder-Coated Finish</span><span class="light">Thermal Break</span><span>Double Glazing</span><span>Frameless Systems</span><span>Bespoke Fabrication</span><span>10-Year Warranty</span>
+    <span>Architectural Aluminum</span><span>Powder-Coated Finish</span><span class="light">Thermal Break</span><span>Double Glazing</span><span>Frameless Systems</span><span>Bespoke Fabrication</span><span>10-Year Warranty</span>
+  </div>
+</div>
+
+<!-- ============================ MANIFESTO ============================ -->
+<section class="manifesto container">
+  <div class="manifesto-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Manifesto</span>
+      <h2 style="margin-top: 20px">A studio for those who notice the <em>joint.</em></h2>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="manifesto-body">
+        <p>Aluminum is honest material. It doesn't pretend to be wood, doesn't apologize for its grain. We use it because it lasts, it slims, it carries glass further than any other system on the market — and because the difference between good and exceptional lives in the joint, the tolerance, the finish you almost can't see.</p>
+        <p>Every ALUMNIQ piece is engineered to drawing, fabricated in-house, and installed by our own crew. No middlemen. No surprises. Just quiet, exacting work that disappears into your home or your building — and refuses to be ignored in the details.</p>
+      </div>
+      <div class="manifesto-sig">M. SAITO · FOUNDER &amp; PRINCIPAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ OFFERINGS ============================ -->
+<section class="container" id="offerings">
+  <div class="offerings-head">
+    <div class="reveal">
+      <span class="eyebrow">Core Offerings</span>
+      <h2 style="margin-top: 16px">Four practices.<br/>One standard.</h2>
+    </div>
+    <p class="lead reveal reveal-delay-1">From full-height sliders to rust-proof wet-area doors, every category is built on the same millimetric system — and finished by the same hands.</p>
+  </div>
+  <div class="offerings-grid">
+    <article class="card card--lg reveal" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80&auto=format&fit=crop')">
+      <div>
+        <span class="card-tag">01 — Envelope</span>
+        <h3>Premium Windows &amp; Main Doors</h3>
+        <p>Slim-profile frames, double- or triple-glazed, with thermal breaks that hold interior climate and reject exterior noise. Engineered to disappear into architecture.</p>
+      </div>
+      <div class="card-foot">
+        <a href="#services" class="card-link">Explore system</a>
+        <span class="card-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </div>
+    </article>
+    <article class="card card--md reveal reveal-delay-1" style="background-image:url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80&auto=format&fit=crop')">
+      <div>
+        <span class="card-tag">02 — Wet Rooms</span>
+        <h3>Heavy-Duty Bathroom Doors</h3>
+        <p>Rust-proof, water-resistant, hardware-grade aluminum with privacy glass and silent-closing systems — built for daily humidity and decades of use.</p>
+      </div>
+      <div class="card-foot">
+        <a href="#services" class="card-link">See specifications</a>
+        <span class="card-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </div>
+    </article>
+    <article class="card card--sm reveal reveal-delay-2" style="background-image:url('https://images.unsplash.com/photo-1618220179428-22790b461013?w=1600&q=80&auto=format&fit=crop')">
+      <div>
+        <span class="card-tag">03 — Decor</span>
+        <h3>Aluminum Home Decor &amp; Accents</h3>
+        <p>Custom partitions, wall paneling, louvers and architectural details that add tactile warmth without visual weight.</p>
+      </div>
+      <div class="card-foot">
+        <a href="#services" class="card-link">Browse accents</a>
+        <span class="card-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </div>
+    </article>
+    <article class="card card--sm reveal reveal-delay-3" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80&auto=format&fit=crop')">
+      <div>
+        <span class="card-tag">04 — Bespoke</span>
+        <h3>Interior &amp; Exterior Solutions</h3>
+        <p>From façade cladding to interior partition systems — engineered, fabricated, and installed against your project's specific geometry.</p>
+      </div>
+      <div class="card-foot">
+        <a href="#quote" class="card-link">Start a brief</a>
+        <span class="card-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section class="quiz" id="planner">
+  <div class="container" style="padding-top: 0; padding-bottom: 0;">
+    <div class="quiz-wrap" style="padding: clamp(80px, 11vw, 160px) 0;">
+      <div class="quiz-left reveal">
+        <span class="eyebrow">Step 01 / 05 — Find your fit</span>
+        <h2>Not sure what you need?<br/><em style="color:var(--gold); font-style:italic">Let's narrow it down.</em></h2>
+        <p>Answer four short questions and we'll show you the product family, finish, and timeline that fit your project — before you ever pick up the phone.</p>
+        <div style="margin-top: 32px" class="kicker-row">
+          <span class="dot"></span>
+          <span class="mono" style="color: var(--ink-mute)">60 seconds · No email required</span>
+        </div>
+      </div>
+
+      <div class="quiz-panel reveal reveal-delay-1" id="quiz">
+        <div class="quiz-progress" id="qProg">
+          <span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="quiz-step active" data-step="1">
+          <h3>What are you building?</h3>
+          <p class="lead-q">Pick the one that fits closest. We refine from there.</p>
+          <div class="quiz-options three">
+            <label data-val="New Home">
+              <input type="radio" name="q1" value="New Home">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+                <span class="opt-text"><b>New Home</b><span>Ground-up build</span></span>
+              </span>
+            </label>
+            <label data-val="Renovation">
+              <input type="radio" name="q1" value="Renovation">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3l7 7-4 4-7-7 4-4zM3 21l7-7M14 7l3 3"/></svg></span>
+                <span class="opt-text"><b>Renovation</b><span>Existing space upgrade</span></span>
+              </span>
+            </label>
+            <label data-val="Commercial">
+              <input type="radio" name="q1" value="Commercial">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6"/></svg></span>
+                <span class="opt-text"><b>Commercial</b><span>Office, retail, hospitality</span></span>
+              </span>
+            </label>
+          </div>
+          <div class="quiz-nav">
+            <span class="left">Back</span>
+            <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="quiz-step" data-step="2">
+          <h3>What's your aesthetic?</h3>
+          <p class="lead-q">We'll match the profile and finish family to your taste.</p>
+          <div class="quiz-options three">
+            <label data-val="Modern Minimalist">
+              <input type="radio" name="q2" value="Modern Minimalist">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
+                <span class="opt-text"><b>Modern Minimalist</b><span>Slim, hidden, quiet</span></span>
+              </span>
+            </label>
+            <label data-val="Industrial">
+              <input type="radio" name="q2" value="Industrial">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span>
+                <span class="opt-text"><b>Industrial</b><span>Exposed, raw, structural</span></span>
+              </span>
+            </label>
+            <label data-val="Classic Warm">
+              <input type="radio" name="q2" value="Classic Warm">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V8l8-5 8 5v12M8 20v-7h8v7"/></svg></span>
+                <span class="opt-text"><b>Classic Warm</b><span>Timeless, refined, soft</span></span>
+              </span>
+            </label>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn--ghost" data-prev>Back</button>
+            <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="quiz-step" data-step="3">
+          <h3>Which product family?</h3>
+          <p class="lead-q">Pick one — or several. We'll route the right specialist.</p>
+          <div class="quiz-options">
+            <label data-val="Windows &amp; Main Doors">
+              <input type="radio" name="q3" value="Windows & Main Doors">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg></span>
+                <span class="opt-text"><b>Windows &amp; Main Doors</b><span>Envelope, sliders, entry</span></span>
+              </span>
+            </label>
+            <label data-val="Wet-area Doors">
+              <input type="radio" name="q3" value="Wet-area Doors">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 21V5a2 2 0 012-2h2v18M9 21h10V9H13"/></svg></span>
+                <span class="opt-text"><b>Wet-area Doors</b><span>Bathroom, kitchen, utility</span></span>
+              </span>
+            </label>
+            <label data-val="Decor &amp; Accents">
+              <input type="radio" name="q3" value="Decor & Accents">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg></span>
+                <span class="opt-text"><b>Decor &amp; Accents</b><span>Partitions, louvers, panels</span></span>
+              </span>
+            </label>
+            <label data-val="Full Bespoke">
+              <input type="radio" name="q3" value="Full Bespoke">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span>
+                <span class="opt-text"><b>Full Bespoke</b><span>Custom geometry from sketch</span></span>
+              </span>
+            </label>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn--ghost" data-prev>Back</button>
+            <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="quiz-step" data-step="4">
+          <h3>What's your timeline?</h3>
+          <p class="lead-q">So we can flag availability before you commit.</p>
+          <div class="quiz-options">
+            <label data-val="Within 30 days">
+              <input type="radio" name="q4" value="Within 30 days">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="opt-text"><b>Within 30 days</b><span>Rush · surcharge may apply</span></span>
+              </span>
+            </label>
+            <label data-val="1 – 3 months">
+              <input type="radio" name="q4" value="1 – 3 months">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+                <span class="opt-text"><b>1 – 3 months</b><span>Standard · best availability</span></span>
+              </span>
+            </label>
+            <label data-val="3 – 6 months">
+              <input type="radio" name="q4" value="3 – 6 months">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+                <span class="opt-text"><b>3 – 6 months</b><span>Plenty of room for bespoke</span></span>
+              </span>
+            </label>
+            <label data-val="Flexible">
+              <input type="radio" name="q4" value="Flexible">
+              <span class="opt-body">
+                <span class="opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></span>
+                <span class="opt-text"><b>Flexible</b><span>Recommend the optimal schedule</span></span>
+              </span>
+            </label>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn--ghost" data-prev>Back</button>
+            <button class="btn btn--ink" data-next>See recommendation <span class="dot"></span></button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="quiz-result" id="qResult">
+          <h3>Your fit: <em id="qRec" style="color:var(--gold); font-style:italic">—</em></h3>
+          <p class="lead-q" style="margin-bottom: 0">Based on your answers, we recommend starting with the product family below. A specialist will reach out within 1 business day — no obligation.</p>
+          <div class="recap" id="qRecap"></div>
+          <div style="display:flex; gap: 12px; flex-wrap: wrap">
+            <a href="#quote" class="btn btn--ink">Get a formal quote <span class="dot"></span></a>
+            <button class="btn btn--ghost" id="qRestart">Start over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GALLERY ============================ -->
+<section class="container" id="portfolio">
+  <div class="gallery-head">
+    <div class="reveal">
+      <span class="eyebrow">Selected Work · 2020 – 2026</span>
+      <h2 style="margin-top: 16px">A closer look<br/>at what we ship.</h2>
+    </div>
+    <div class="filters reveal reveal-delay-1" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="residential">Residential</button>
+      <button class="filter" data-filter="commercial">Commercial</button>
+      <button class="filter" data-filter="doors">Doors</button>
+      <button class="filter" data-filter="windows">Windows</button>
+      <button class="filter" data-filter="decor">Decor</button>
+    </div>
+  </div>
+  <div class="gallery" id="gallery">
+    <a class="g-item g-1 reveal" data-cat="residential doors windows" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=85&auto=format&fit=crop" data-title="Lakeside House — Full-Height Sliders" data-sub="Residential · Doors + Windows">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80&auto=format&fit=crop" alt="Lakeside House">
+      <div class="meta"><div><div class="title">Lakeside House</div><div class="sub">Residential · Doors + Windows</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-2 reveal reveal-delay-1" data-cat="residential decor" href="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=2000&q=85&auto=format&fit=crop" data-title="Atrium Stair — Custom Railing" data-sub="Residential · Decor">
+      <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&q=80&auto=format&fit=crop" alt="Atrium Stair">
+      <div class="meta"><div><div class="title">Atrium Stair</div><div class="sub">Residential · Decor</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-3 reveal reveal-delay-2" data-cat="residential doors" href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000&q=85&auto=format&fit=crop" data-title="Penthouse Entry — Pivot Door" data-sub="Residential · Doors">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80&auto=format&fit=crop" alt="Penthouse Entry">
+      <div class="meta"><div><div class="title">Penthouse Entry</div><div class="sub">Residential · Doors</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-4 reveal reveal-delay-1" data-cat="commercial windows" href="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2000&q=85&auto=format&fit=crop" data-title="Atrium Office — Curtain Wall" data-sub="Commercial · Windows">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&q=80&auto=format&fit=crop" alt="Atrium Office">
+      <div class="meta"><div><div class="title">Atrium Office</div><div class="sub">Commercial · Windows</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-5 reveal reveal-delay-2" data-cat="residential windows" href="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=2000&q=85&auto=format&fit=crop" data-title="Courtyard Window" data-sub="Residential · Windows">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80&auto=format&fit=crop" alt="Courtyard Window">
+      <div class="meta"><div><div class="title">Courtyard Window</div><div class="sub">Residential · Windows</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-6 reveal reveal-delay-3" data-cat="commercial decor" href="https://images.unsplash.com/photo-1497366216548-37526070297c?w=2000&q=85&auto=format&fit=crop" data-title="Studio Partition" data-sub="Commercial · Decor">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop" alt="Studio Partition">
+      <div class="meta"><div><div class="title">Studio Partition</div><div class="sub">Commercial · Decor</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-7 reveal reveal-delay-1" data-cat="residential doors" href="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=2000&q=85&auto=format&fit=crop" data-title="Wet-Area Door — Bathroom" data-sub="Residential · Doors">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80&auto=format&fit=crop" alt="Bathroom Door">
+      <div class="meta"><div><div class="title">Wet-Area Door</div><div class="sub">Residential · Doors</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-8 reveal reveal-delay-2" data-cat="commercial windows" href="https://images.unsplash.com/photo-1494526585095-c41746248156?w=2000&q=85&auto=format&fit=crop" data-title="Glass Facade — Hotel" data-sub="Commercial · Windows">
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200&q=80&auto=format&fit=crop" alt="Glass Facade">
+      <div class="meta"><div><div class="title">Glass Facade</div><div class="sub">Commercial · Windows</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+    <a class="g-item g-9 reveal reveal-delay-3" data-cat="residential decor" href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2000&q=85&auto=format&fit=crop" data-title="Wall Panel — Living Room" data-sub="Residential · Decor">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80&auto=format&fit=crop" alt="Wall Panel">
+      <div class="meta"><div><div class="title">Wall Panel</div><div class="sub">Residential · Decor</div></div><span class="zoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg></span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================ BEFORE / AFTER ============================ -->
+<section class="container" id="transform">
+  <div class="ba-head">
+    <div class="reveal">
+      <span class="eyebrow">Before &amp; After</span>
+      <h2 style="margin-top: 16px">The transformation<br/>is in the frame.</h2>
+    </div>
+    <p class="lead reveal reveal-delay-1" style="max-width: 44ch">Drag the divider to see the before / after — and judge the craftsmanship in the joint, not the photo.</p>
+  </div>
+  <div class="ba-grid">
+    <div class="ba reveal" data-ba>
+      <img class="ba-before" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=1600&q=80&auto=format&fit=crop" alt="Before">
+      <img class="ba-after"  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80&auto=format&fit=crop" alt="After">
+      <span class="ba-handle"></span>
+      <span class="ba-knob">↔</span>
+      <span class="ba-label before">Before</span>
+      <span class="ba-label after">After</span>
+    </div>
+    <div class="ba reveal reveal-delay-1" data-ba>
+      <img class="ba-before" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1600&q=80&auto=format&fit=crop" alt="Before">
+      <img class="ba-after"  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80&auto=format&fit=crop" alt="After">
+      <span class="ba-handle"></span>
+      <span class="ba-knob">↔</span>
+      <span class="ba-label before">Before</span>
+      <span class="ba-label after">After</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MATERIAL ============================ -->
+<section class="material">
+  <div class="container" style="padding-top: 0; padding-bottom: 0;">
+    <div class="material-grid" style="padding: clamp(80px, 11vw, 160px) 0;">
+      <div class="reveal">
+        <div class="macro-card">
+          <img class="macro-img" src="https://images.unsplash.com/photo-1551038247-3d9af20df552?w=1600&q=85&auto=format&fit=crop" alt="Aluminum macro">
+          <div class="macro-overlay">
+            <span class="macro-tag">Macro · 1.4×</span>
+            <div class="macro-caption">Brushed anodized finish, hairline grain at 0.2 mm tolerance.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">Material Detail</span>
+        <h2>The difference lives in the <em style="font-style:italic; color: var(--silver-2)">joint.</em></h2>
+        <p>Aluminum is a daily-use material — and the spec is a daily-use spec. We hold tolerances under 0.2 mm, hand-finish every visible edge, and use marine-grade hardware on every system, regardless of where it lives.</p>
+        <div class="material-specs">
+          <div class="cell"><div class="k">Profile Wall</div><div class="v">1.6 – 2.4 mm</div></div>
+          <div class="cell"><div class="k">Tolerance</div><div class="v">± 0.2 mm</div></div>
+          <div class="cell"><div class="k">Finish</div><div class="v">Powder / Anodized</div></div>
+          <div class="cell"><div class="k">Hardware</div><div class="v">Grade 316 SS</div></div>
+          <div class="cell"><div class="k">Glazing</div><div class="v">DGU / TGU</div></div>
+          <div class="cell"><div class="k">Warranty</div><div class="v">12 Years</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVICES ============================ -->
+<section class="container" id="services">
+  <div class="offerings-head">
+    <div class="reveal">
+      <span class="eyebrow">Service Pages</span>
+      <h2 style="margin-top: 16px">Three practices.<br/>One system.</h2>
+    </div>
+    <p class="lead reveal reveal-delay-1" style="max-width: 44ch">Each service is its own production line — with its own spec, its own crew, and its own quality bar. Here's what each one delivers.</p>
+  </div>
+  <div class="svc-list">
+    <a class="svc reveal" href="#quote">
+      <div class="svc-id">S / 01</div>
+      <h3>Windows &amp; Main Doors</h3>
+      <div class="svc-focus">Slim-profile frames, double- or triple-glazed. <b>Security, thermal efficiency, noise reduction</b> — engineered into every millimeter.</div>
+      <div class="svc-tags">
+        <span>Thermal Break</span><span>DGU / TGU</span><span>RC2 / RC3</span><span>U ≤ 1.1</span>
+      </div>
+      <span class="svc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="svc reveal reveal-delay-1" href="#quote">
+      <div class="svc-id">S / 02</div>
+      <h3>Toilet &amp; Wet-Area Doors</h3>
+      <div class="svc-focus">Marine-grade aluminum, <b>water resistance, rust-proofing, privacy glass</b>. Built to survive humidity, splash, and decades of daily use.</div>
+      <div class="svc-tags">
+        <span>IP65</span><span>Frosted Glass</span><span>Soft-Close</span><span>SS Hardware</span>
+      </div>
+      <span class="svc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="svc reveal reveal-delay-2" href="#quote">
+      <div class="svc-id">S / 03</div>
+      <h3>Interior &amp; Exterior Decor</h3>
+      <div class="svc-focus">Custom <b>partitions, wall paneling, louvers</b>, and architectural accents. Light on weight, heavy on presence — interior or exterior.</div>
+      <div class="svc-tags">
+        <span>Partitions</span><span>Louvers</span><span>Wall Panels</span><span>Façade</span>
+      </div>
+      <span class="svc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================ PROCESS ============================ -->
+<section class="process" id="process">
+  <div class="container" style="padding-top: 0; padding-bottom: 0;">
+    <div style="padding: clamp(80px, 11vw, 160px) 0;">
+      <div class="reveal" style="max-width: 60ch">
+        <span class="eyebrow">How it works</span>
+        <h2 style="margin: 20px 0 12px">Four steps from sketch<br/>to installed system.</h2>
+        <p class="lead">No middlemen. No outsourced fabrication. From your first call to the last torque of the final screw, it's us.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="num">01</span>
+          <div>
+            <h4>Consult &amp; Brief</h4>
+            <p>Site visit, measurements, and a 30-min conversation about use, aesthetic, and budget. We leave with a clear brief.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <span class="num">02</span>
+          <div>
+            <h4>Engineer &amp; Draw</h4>
+            <p>In-house CAD, structural calc, and a finish proposal. You see exact sections, joints, and a fixed price — before we cut anything.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <span class="num">03</span>
+          <div>
+            <h4>Fabricate</h4>
+            <p>CNC-cut, welded, anodized or powder-coated in our own shop. 5-stage QC at every milestone.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <span class="num">04</span>
+          <div>
+            <h4>Install &amp; Service</h4>
+            <p>Our own crew on site. Walk-through handover. 12-year warranty, 24h service call within metro radius.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE BUILDER ============================ -->
+<section class="container" id="quote">
+  <div class="quote-wrap">
+    <div class="quote-left reveal">
+      <span class="eyebrow">Step 02 / Quote Builder</span>
+      <h2>Tell us what you're imagining.<br/><em style="color:var(--gold); font-style:italic">A real person responds.</em></h2>
+      <p>Skip the form-filling fatigue. A four-step brief — usually 2 minutes — and a specialist will reach out within one business day with a scoped estimate.</p>
+      <div class="quote-trust">
+        <div class="row"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg></span> No obligation. No spam. No sales follow-up loops.</div>
+        <div class="row"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> 1 business day response, every time.</div>
+        <div class="row"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span> Routed to a specialist in the product family you choose.</div>
+        <div class="row"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16"/><path d="M9 9h6v6H9z"/></svg></span> Quote delivered as PDF, with sections and finishes included.</div>
+      </div>
+    </div>
+
+    <form class="qf reveal reveal-delay-1" id="qf" onsubmit="return false">
+      <div class="qf-progress">
+        <span class="label" id="qfStep">STEP 1 / 4</span>
+        <div class="qf-bar"></div>
+      </div>
+
+      <div class="qf-step active" data-step="1">
+        <h3>Estimated dimensions</h3>
+        <p class="lead-q">Rough is fine — we re-measure before fabrication.</p>
+        <div class="field-row">
+          <div class="field"><label>Width (mm)</label><input type="number" placeholder="e.g. 2400"></div>
+          <div class="field"><label>Height (mm)</label><input type="number" placeholder="e.g. 2700"></div>
+        </div>
+        <div class="field"><label>Quantity</label><input type="number" placeholder="e.g. 3" value="1"></div>
+        <div class="qf-nav">
+          <span class="left">Back</span>
+          <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+        </div>
+      </div>
+
+      <div class="qf-step" data-step="2">
+        <h3>Material finish</h3>
+        <p class="lead-q">Pick the family — we'll send physical samples after the call.</p>
+        <div class="chip-row" data-group="finish">
+          <span class="chip" data-val="Matte Black">Matte Black</span>
+          <span class="chip" data-val="Brushed Silver">Brushed Silver</span>
+          <span class="chip" data-val="Champagne Gold">Champagne Gold</span>
+          <span class="chip" data-val="Anodized Bronze">Anodized Bronze</span>
+          <span class="chip" data-val="Pure White">Pure White</span>
+          <span class="chip" data-val="Custom RAL">Custom RAL</span>
+        </div>
+        <div class="qf-nav">
+          <button class="btn btn--ghost" data-prev>Back</button>
+          <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+        </div>
+      </div>
+
+      <div class="qf-step" data-step="3">
+        <h3>Glass &amp; performance</h3>
+        <p class="lead-q">Pick the closest match — you can refine on the call.</p>
+        <div class="chip-row" data-group="glass">
+          <span class="chip" data-val="Double Glazed (DGU)">Double Glazed (DGU)</span>
+          <span class="chip" data-val="Triple Glazed (TGU)">Triple Glazed (TGU)</span>
+          <span class="chip" data-val="Laminated Security">Laminated Security</span>
+          <span class="chip" data-val="Frosted Privacy">Frosted Privacy</span>
+          <span class="chip" data-val="Low-E Coating">Low-E Coating</span>
+          <span class="chip" data-val="Acoustic">Acoustic</span>
+        </div>
+        <div class="qf-nav">
+          <button class="btn btn--ghost" data-prev>Back</button>
+          <button class="btn btn--ink" data-next>Next <span class="dot"></span></button>
+        </div>
+      </div>
+
+      <div class="qf-step" data-step="4">
+        <h3>Where &amp; when</h3>
+        <p class="lead-q">The last two — then we take it from here.</p>
+        <div class="field-row">
+          <div class="field"><label>Installation location</label>
+            <select>
+              <option>Residential — New build</option>
+              <option>Residential — Renovation</option>
+              <option>Commercial — Office</option>
+              <option>Commercial — Retail / Hospitality</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Target install date</label>
+            <select>
+              <option>Within 30 days</option>
+              <option>1 – 3 months</option>
+              <option>3 – 6 months</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Your name</label><input type="text" placeholder="Full name"></div>
+        <div class="field-row">
+          <div class="field"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+          <div class="field"><label>Phone (optional)</label><input type="tel" placeholder="+1 ___ ___ ____"></div>
+        </div>
+        <div class="field"><label>Anything else we should know?</label><textarea rows="3" placeholder="Sketch references, dimensions, dream outcome…"></textarea></div>
+        <div class="qf-nav">
+          <button class="btn btn--ghost" data-prev>Back</button>
+          <button class="btn btn--ink" type="button" id="qfSubmit">Submit brief <span class="dot"></span></button>
+        </div>
+      </div>
+
+      <div class="qf-success" id="qfSuccess">
+        <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3>Brief received. <em style="font-style:italic; color: var(--gold)">A real person is on it.</em></h3>
+        <p>Your brief is now with a specialist in the product family you selected. Expect a scoped response within 1 business day — with sections, finishes, and a clear next step.</p>
+        <div style="display:flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+          <a href="#portfolio" class="btn">Back to portfolio</a>
+          <button class="btn btn--ghost" id="qfReset">Submit another</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ TESTIMONIALS ============================ -->
+<section class="container" id="testimonials">
+  <div class="reveal" style="max-width: 60ch">
+    <span class="eyebrow">What clients say</span>
+    <h2 style="margin: 20px 0 12px">The kind of work you refer<br/>before you're asked.</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi testi--lg reveal">
+      <blockquote>“ALUMNIQ didn't sell us a door — they sold us the feeling of walking into our house for the first time. Every detail, every gap, every joint was a quiet little flex.”</blockquote>
+      <div class="testi-foot">
+        <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop')"></div>
+        <div class="who"><span class="name">Aiko Tanaka</span><span class="role">Homeowner · Kyoto</span></div>
+      </div>
+    </div>
+    <div class="testi testi--sm reveal reveal-delay-1">
+      <blockquote>“On time, on spec, and the crew left the site cleaner than they found it. Rare.”</blockquote>
+      <div class="testi-foot">
+        <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop')"></div>
+        <div class="who"><span class="name">Daniel Reuter</span><span class="role">Architect · Berlin</span></div>
+      </div>
+    </div>
+    <div class="testi testi--sm reveal reveal-delay-2">
+      <blockquote>“Spec'd a 14-meter curtain wall, delivered in 9 weeks. No drama.”</blockquote>
+      <div class="testi-foot">
+        <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop')"></div>
+        <div class="who"><span class="name">Priya Shankar</span><span class="role">Developer · Mumbai</span></div>
+      </div>
+    </div>
+    <div class="testi testi--sm reveal reveal-delay-1">
+      <blockquote>“The bathroom door has been used 40,000 times and still feels new. That's the spec.”</blockquote>
+      <div class="testi-foot">
+        <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&auto=format&fit=crop')"></div>
+        <div class="who"><span class="name">Lena Holm</span><span class="role">Interior Designer · Oslo</span></div>
+      </div>
+    </div>
+    <div class="testi testi--sm reveal reveal-delay-2">
+      <blockquote>“Honest people, exacting work. We've spec'd them on three projects since.”</blockquote>
+      <div class="testi-foot">
+        <div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&auto=format&fit=crop')"></div>
+        <div class="who"><span class="name">Marcus Chen</span><span class="role">Project Manager · Singapore</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="container" id="faq">
+  <div class="faq-grid">
+    <div class="faq reveal">
+      <span class="eyebrow">Frequently asked</span>
+      <h2>Quick answers,<br/>before the call.</h2>
+      <p class="lead" style="margin-top: 16px">If yours isn't here, just ask — we usually reply within an hour during studio hours.</p>
+    </div>
+    <div class="faq-list reveal reveal-delay-1" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-q">What's the lead time for a typical window or door? <span class="plus"></span></div>
+        <div class="faq-a">Standard residential systems are 4–6 weeks from approved drawing. Custom commercial systems run 8–12. We confirm exact dates in the brief response — and we hit them.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you install, or just fabricate? <span class="plus"></span></div>
+        <div class="faq-a">Both. Our own crew handles every install, anywhere in our service radius. For projects outside, we ship fabricated units and supervise via video with your local contractor.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What finishes are available? <span class="plus"></span></div>
+        <div class="faq-a">Powder-coat in any RAL, anodized in silver / bronze / champagne, plus brushed, polished, and wood-grain sublimation. We send physical samples on request — no charge for the first set.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can you match an existing system? <span class="plus"></span></div>
+        <div class="faq-a">Yes — bring us a section drawing or a sample and we'll match profile, finish, and hardware. This is roughly 30% of our work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the warranty? <span class="plus"></span></div>
+        <div class="faq-a">12 years on profile and finish. 5 years on hardware. 2 years on moving parts. We service everything we install — for as long as you own it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA ============================ -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <span class="eyebrow" style="color: var(--ink-dim)">Start the conversation</span>
+    <h2>Bring us the <em>geometry.</em><br/>We'll bring the craft.</h2>
+    <p>One brief, one specialist, one business-day response. No sales loops. No pressure. Just a clear answer to whether we're the right studio for your project.</p>
+    <div class="cta-ctas">
+      <a href="#quote" class="btn btn--gold">Request a Consultation <span class="dot"></span></a>
+      <a href="#portfolio" class="btn btn--ghost">View the Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark"></span>
+          <span>ALUMNIQ</span>
+        </a>
+        <p>Premium aluminum windows, doors, and bespoke interior &amp; exterior decor. Engineered in-house. Installed by our own crew. Warranted for 12 years.</p>
+        <div style="display:flex; gap: 10px; margin-top: 20px">
+          <a href="#" class="btn btn--ghost" style="padding: 10px 14px; font-size: 12px">Instagram</a>
+          <a href="#" class="btn btn--ghost" style="padding: 10px 14px; font-size: 12px">Pinterest</a>
+          <a href="#" class="btn btn--ghost" style="padding: 10px 14px; font-size: 12px">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Studio</h5>
+        <a href="#offerings">Offerings</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>Specialties</h5>
+        <a href="#services">Windows &amp; Main Doors</a>
+        <a href="#services">Wet-Area Doors</a>
+        <a href="#services">Interior Decor</a>
+        <a href="#services">Exterior Façades</a>
+        <a href="#services">Bespoke Fabrication</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <p>+1 (000) 000-0000</p>
+        <p>hello@alumniq.studio</p>
+        <p>123 Foundry Lane<br/>Studio 4B · Open by appt.</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 ALUMNIQ Studio · All rights reserved.</span>
+      <span class="mono">v 1.0 · Built in-house</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+/* ============================================
+   NAV SCROLL
+   ============================================ */
+const nav = document.getElementById('nav');
+let navTicking = false;
+window.addEventListener('scroll', () => {
+  if(!navTicking){
+    requestAnimationFrame(() => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      navTicking = false;
+    });
+    navTicking = true;
+  }
+}, {passive:true});
+nav.classList.toggle('scrolled', window.scrollY > 40);
+
+/* ============================================
+   REVEAL ON SCROLL
+   ============================================ */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============================================
+   STATS COUNTER
+   ============================================ */
+const nums = document.querySelectorAll('.num[data-count]');
+const numIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      const dur = 1600;
+      const start = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * ease).toLocaleString() + (target === 98 ? '%' : '+');
+        if(p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      numIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+nums.forEach(n => numIO.observe(n));
+
+/* ============================================
+   QUIZ
+   ============================================ */
+const qSteps = document.querySelectorAll('#quiz .quiz-step');
+const qPips  = document.querySelectorAll('#qProg .pip');
+const qResult = document.getElementById('qResult');
+const qRec = document.getElementById('qRec');
+const qRecap = document.getElementById('qRecap');
+let qIdx = 1;
+const qAnswers = {};
+
+function goQ(n){
+  qSteps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+  qPips.forEach((p, i) => p.classList.toggle('on', i < n));
+  qIdx = n;
+}
+function qSelect(name, val){
+  qAnswers[name] = val;
+  // mark label
+  document.querySelectorAll(`#quiz input[name="${name}"]`).forEach(inp => {
+    inp.checked = (inp.value === val);
+    inp.closest('label').classList.toggle('is-checked', inp.checked);
+  });
+}
+document.querySelectorAll('#quiz .quiz-options input[type=radio]').forEach(inp => {
+  inp.addEventListener('change', e => qSelect(e.target.name, e.target.value));
+});
+// also support clicking the label
+document.querySelectorAll('#quiz .quiz-options label').forEach(lab => {
+  lab.addEventListener('click', () => {
+    const inp = lab.querySelector('input');
+    if(inp){ qSelect(inp.name, lab.dataset.val); }
+  });
+});
+document.querySelectorAll('#quiz [data-next]').forEach(b => b.addEventListener('click', () => {
+  const name = 'q' + qIdx;
+  if(!qAnswers[name]){
+    // gentle nudge
+    const step = b.closest('.quiz-step');
+    step.animate(
+      [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+      { duration: 320, easing: 'ease-out' }
+    );
+    return;
+  }
+  if(qIdx < 4){ goQ(qIdx + 1); }
+  else { showQResult(); }
+}));
+document.querySelectorAll('#quiz [data-prev]').forEach(b => b.addEventListener('click', () => goQ(qIdx - 1)));
+
+function showQResult(){
+  // hide all steps
+  qSteps.forEach(s => s.classList.remove('active'));
+  qPips.forEach(p => p.classList.add('on'));
+  // build recommendation
+  const a = qAnswers;
+  let rec = 'Slim-Profile Window System';
+  if(a.q1 === 'Commercial') rec = 'Curtain Wall & Storefront System';
+  else if(a.q3 === 'Wet-area Doors') rec = 'Marine-Grade Wet-Area Door';
+  else if(a.q3 === 'Decor & Accents') rec = 'Bespoke Aluminum Decor Suite';
+  else if(a.q3 === 'Full Bespoke') rec = 'Full Custom Fabrication';
+  else if(a.q2 === 'Industrial') rec = 'Heavy-Profile Industrial System';
+  else if(a.q2 === 'Classic Warm') rec = 'Heritage Aluminum Suite';
+  qRec.textContent = rec;
+  qRecap.innerHTML = `
+    <div><div class="k">Project</div><div class="v">${a.q1 || '—'}</div></div>
+    <div><div class="k">Aesthetic</div><div class="v">${a.q2 || '—'}</div></div>
+    <div><div class="k">Family</div><div class="v">${a.q3 || '—'}</div></div>
+    <div><div class="k">Timeline</div><div class="v">${a.q4 || '—'}</div></div>
+  `;
+  qResult.classList.add('show');
+}
+document.getElementById('qRestart').addEventListener('click', () => {
+  Object.keys(qAnswers).forEach(k => delete qAnswers[k]);
+  document.querySelectorAll('#quiz .quiz-options .is-checked').forEach(e => e.classList.remove('is-checked'));
+  qResult.classList.remove('show');
+  goQ(1);
+});
+
+/* ============================================
+   GALLERY FILTER + LIGHTBOX
+   ============================================ */
+const filters = document.querySelectorAll('#filters .filter');
+const items   = document.querySelectorAll('#gallery .g-item');
+filters.forEach(f => f.addEventListener('click', () => {
+  filters.forEach(x => x.classList.remove('active'));
+  f.classList.add('active');
+  const cat = f.dataset.filter;
+  items.forEach(it => {
+    const cats = (it.dataset.cat || '').split(' ');
+    it.classList.toggle('is-hidden', !(cat === 'all' || cats.includes(cat)));
+  });
+}));
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+items.forEach(it => it.addEventListener('click', (e) => {
+  e.preventDefault();
+  lbImg.src = it.getAttribute('href');
+  lb.classList.add('open');
+}));
+lb.querySelector('.close').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', (e) => { if(e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') lb.classList.remove('open'); });
+
+/* ============================================
+   BEFORE / AFTER
+   ============================================ */
+document.querySelectorAll('[data-ba]').forEach(ba => {
+  const after = ba.querySelector('.ba-after');
+  const handle = ba.querySelector('.ba-handle');
+  const knob   = ba.querySelector('.ba-knob');
+  let dragging = false;
+  function setPos(pct){
+    pct = Math.max(0, Math.min(100, pct));
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = pct + '%';
+    knob.style.left   = pct + '%';
+  }
+  function posFromEvent(e){
+    const r = ba.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return (x / r.width) * 100;
+  }
+  ba.addEventListener('mousedown', e => { dragging = true; setPos(posFromEvent(e)); });
+  ba.addEventListener('touchstart', e => { dragging = true; setPos(posFromEvent(e)); }, {passive:true});
+  window.addEventListener('mousemove', e => { if(dragging) setPos(posFromEvent(e)); });
+  window.addEventListener('touchmove',  e => { if(dragging) setPos(posFromEvent(e)); }, {passive:true});
+  window.addEventListener('mouseup',   () => dragging = false);
+  window.addEventListener('touchend',  () => dragging = false);
+  setPos(50);
+});
+
+/* ============================================
+   QUOTE BUILDER (multi-step form)
+   ============================================ */
+const qfForm = document.getElementById('qf');
+const qfSteps = qfForm.querySelectorAll('.qf-step');
+const qfBar = qfForm.querySelector('.qf-bar');
+const qfStepLabel = document.getElementById('qfStep');
+let qfIdx = 1;
+function goQF(n){
+  qfSteps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+  qfIdx = n;
+  qfBar.style.setProperty('--p', (n / 4));
+  qfStepLabel.textContent = `STEP ${n} / 4`;
+  qfForm.scrollIntoView({behavior:'smooth', block:'start'});
+}
+qfForm.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+  if(qfIdx < 4) goQF(qfIdx + 1);
+}));
+qfForm.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', () => {
+  if(qfIdx > 1) goQF(qfIdx - 1);
+}));
+// chip select (single-select per group)
+qfForm.querySelectorAll('.chip-row').forEach(row => {
+  row.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+    });
+  });
+});
+// submit
+document.getElementById('qfSubmit').addEventListener('click', () => {
+  qfSteps.forEach(s => s.classList.remove('active'));
+  qfBar.style.setProperty('--p', 1);
+  qfStepLabel.textContent = 'STEP 4 / 4 — DONE';
+  document.getElementById('qfSuccess').classList.add('show');
+  qfForm.scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('qfReset').addEventListener('click', () => {
+  document.getElementById('qfSuccess').classList.remove('show');
+  qfForm.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  goQF(1);
+});
+
+/* ============================================
+   FAQ
+   ============================================ */
+document.querySelectorAll('#faqList .faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('#faqList .faq-item').forEach(x => x.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+
+/* ============================================
+   SMOOTH ANCHOR (offset for fixed nav)
+   ============================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if(id.length > 1){
+      const el = document.querySelector(id);
+      if(el){
+        e.preventDefault();
+        const y = el.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+</script>
+</body>
+</html>
